@@ -1,0 +1,35 @@
+<!-- Register/Login -->
+<div *ngIf="!currentUser" class="auth">
+  <input [(ngModel)]="userName" placeholder="Enter username">
+  <input [(ngModel)]="password" type="password" placeholder="Enter password">
+
+  <button (click)="register()">Register</button>
+  <button (click)="login()">Login</button>
+</div>
+
+<!-- User list -->
+<div *ngIf="currentUser">
+  <h3>Welcome, {{ currentUser.userName }}</h3>
+
+  <h4>Start chat with:</h4>
+  <ul>
+    <li *ngFor="let u of users" (click)="startChat(u)" [class.active]="u.id === selectedUser?.id">
+      {{ u.userName }}
+    </li>
+  </ul>
+</div>
+
+<!-- Chat room -->
+<div *ngIf="roomId">
+  <h2>Chat Room {{ roomId }}</h2>
+  <div class="messages">
+    <div *ngFor="let msg of messages">
+      <strong>{{ msg.senderName }}:</strong> {{ msg.text }}
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input [(ngModel)]="messageText" placeholder="Type a message...">
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>
